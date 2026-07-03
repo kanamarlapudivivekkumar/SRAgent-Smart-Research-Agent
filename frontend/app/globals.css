@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e5e5e5;
+  --bg-input: #ffffff;
+  --border-default: #e5e5e5;
+  --border-hover: #d4d4d4;
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #a3a3a3;
+  --text-disabled: #a3a3a3;
+  --accent-blue: #3b82f6;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+  --accent-yellow: #eab308;
+  --sidebar-bg: #f9f9f9;
+  --sidebar-hover: #ececec;
+}
+
+.dark {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #141414;
+  --bg-input: #1a1a1a;
+  --border-default: #1f1f1f;
+  --border-hover: #2a2a2a;
+  --text-primary: #e5e5e5;
+  --text-secondary: #a3a3a3;
+  --text-tertiary: #737373;
+  --text-disabled: #525252;
+  --accent-blue: #3b82f6;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+  --accent-yellow: #eab308;
+  --sidebar-bg: #050505;
+  --sidebar-hover: #141414;
+  color-scheme: dark;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ---------- Custom scrollbar ---------- */
+/* Only show scrollbar on hover */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.scrollbar-thin:hover {
+  scrollbar-color: #555 transparent;
+}
+/* Webkit */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+}
+.scrollbar-thin:hover::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+/* global scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+/* Focus Rings */
+*:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.15);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.dark *:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Markdown in messages ---------- */
+.prose-chat h1, .prose-chat h2, .prose-chat h3 {
+  @apply font-semibold mt-4 mb-2 text-primary;
+}
+.prose-chat p {
+  @apply mb-2 leading-relaxed text-muted;
+}
+.prose-chat ul, .prose-chat ol {
+  @apply ml-5 mb-2 text-muted list-disc;
+}
+.prose-chat li {
+  @apply mb-1;
+}
+.prose-chat code {
+  @apply bg-neutral-200 dark:bg-neutral-800 px-1.5 py-0.5 rounded text-sm font-mono text-primary;
+}
+.prose-chat pre {
+  @apply bg-neutral-100 dark:bg-neutral-900 border border-border rounded-xl p-4 overflow-x-auto my-3;
+}
+.prose-chat pre code {
+  @apply bg-transparent p-0 border-0 text-primary;
+}
+.prose-chat a {
+  @apply text-accent-blue underline;
+}
+.prose-chat blockquote {
+  @apply border-l-4 border-neutral-300 dark:border-neutral-700 pl-4 italic my-2 text-tertiary;
+}
+
+/* ---------- Blinking cursor for streaming ---------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.streaming-cursor::after {
+  content: "▊";
+  animation: blink 1s step-end infinite;
+  @apply text-tertiary;
+}
+
+/* ---------- Spinner ---------- */
+.spinner {
+  @apply inline-block w-5 h-5 border-2 border-neutral-300 border-t-neutral-600 dark:border-neutral-600 dark:border-t-neutral-300 rounded-full;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

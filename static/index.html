@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Research Agent</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <p class="eyebrow">Smart Research Agent</p>
+                <h2>Research and chat in one workspace</h2>
+            </div>
+            <nav class="topnav" aria-label="Primary">
+                <a href="#research-panel">Research</a>
+                <a href="#chat-panel">Chat</a>
+                <a href="#provider-panel">Models</a>
+            </nav>
+            <div class="topbar-actions">
+                <span class="shortcut-pill">Ctrl + Enter to submit</span>
+                <button class="ghost-button theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+            </div>
+        </header>
+
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Smart Research Agent</p>
+                <h1>One research workspace, two LLM providers, fewer dead ends.</h1>
+                <p class="hero-text">
+                    Run research and chat workflows with OpenAI or Groq, tune the model per request,
+                    inspect execution metadata, and keep working when a provider is unavailable.
+                </p>
+                <div class="status-row">
+                    <span class="status-pill" id="api-status">Checking API status...</span>
+                    <span class="status-pill secondary" id="provider-summary">Loading providers...</span>
+                </div>
+            </div>
+            <aside class="hero-side">
+                <section class="control-panel" id="provider-panel">
+                    <div class="control-panel-header">
+                        <div>
+                            <p class="panel-kicker">Model Routing</p>
+                            <h2>Provider controls</h2>
+                        </div>
+                        <button class="ghost-button" id="refresh-providers" type="button">Refresh</button>
+                    </div>
+                    <div class="control-grid">
+                        <label>
+                            Provider
+                            <select id="provider-select"></select>
+                        </label>
+                        <label>
+                            Model
+                            <select id="model-select"></select>
+                        </label>
+                        <label>
+                            Max sources
+                            <select id="max-sources">
+                                <option value="3">3</option>
+                                <option value="5" selected>5</option>
+                                <option value="7">7</option>
+                                <option value="10">10</option>
+                            </select>
+                        </label>
+                        <div class="micro-copy">Choose a provider, then tune the model and search breadth for each request.</div>
+                        <div class="provider-note" id="provider-note">Provider details will appear here.</div>
+                    </div>
+                </section>
+                <section class="hero-card">
+                    <div class="hero-card-label">Workflow</div>
+                    <ol>
+                        <li>Select provider and model</li>
+                        <li>Generate topic slices and gather sources</li>
+                        <li>Review report metadata and references</li>
+                        <li>Continue the same investigation in chat</li>
+                    </ol>
+                </section>
+            </aside>
+        </section>
+
+        <section class="quick-strip">
+            <button class="quick-chip" type="button" data-question="What are the trade-offs between vector databases and relational search for enterprise retrieval systems?">Enterprise retrieval</button>
+            <button class="quick-chip" type="button" data-question="How should a startup choose between FastAPI, Django, and Flask for a new internal platform?">Backend framework choice</button>
+            <button class="quick-chip" type="button" data-question="Compare Groq and OpenAI for latency, model quality, and operational trade-offs in production apps.">Groq vs OpenAI</button>
+            <button class="quick-chip" type="button" data-question="How should I evaluate RAG system quality for internal enterprise search?">RAG quality</button>
+        </section>
+
+        <main class="workspace-grid">
+            <section class="panel panel-accent" id="research-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-kicker">Research</p>
+                        <h2>Generate a structured report</h2>
+                        <p class="panel-description">Turn a broad question into sources, findings, and a shareable report.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="ghost-button" id="fill-example" type="button">Use example</button>
+                        <button class="ghost-button" id="copy-report" type="button">Copy</button>
+                        <button class="ghost-button" id="export-report" type="button">Export</button>
+                    </div>
+                </div>
+
+                <form id="research-form" class="stack-form">
+                    <label for="research-question">Research question</label>
+                    <textarea id="research-question" name="question" rows="6" placeholder="Ask for comparisons, strategy guidance, or technical deep dives." required></textarea>
+                    <div class="field-hint">Ask for trade-offs, recommendations, comparisons, or implementation strategies.</div>
+                    <button class="primary-button" id="research-submit" type="submit">Generate report</button>
+                </form>
+
+                <div class="feedback" id="research-feedback"></div>
+                <section class="meta-card" id="research-meta">
+                    <div class="empty-state">Run a report to inspect provider, model, fallback status, and source coverage.</div>
+                </section>
+                <article class="result-card" id="research-result" aria-live="polite">
+                    <div class="empty-state">Your structured report will appear here.</div>
+                </article>
+            </section>
+
+            <section class="panel panel-chat" id="chat-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-kicker">Chat</p>
+                        <h2>Continue the investigation</h2>
+                        <p class="panel-description">Use the same model settings to ask follow-up questions and refine your thinking.</p>
+                    </div>
+                    <button class="ghost-button" id="clear-chat" type="button">Clear session</button>
+                </div>
+
+                <div class="chat-meta" id="chat-meta">
+                    <span class="status-pill secondary">No messages sent yet</span>
+                </div>
+                <div class="chat-log" id="chat-log" aria-live="polite">
+                    <div class="chat-bubble assistant">Ask for help planning a topic, comparing options, or summarizing a problem.</div>
+                </div>
+
+                <div class="prompt-bank">
+                    <button class="prompt-chip" type="button" data-chat-prompt="Summarize the biggest risks in this topic.">Summarize risks</button>
+                    <button class="prompt-chip" type="button" data-chat-prompt="Turn this into an implementation plan.">Implementation plan</button>
+                    <button class="prompt-chip" type="button" data-chat-prompt="What questions should I ask next?">Next questions</button>
+                </div>
+
+                <form id="chat-form" class="chat-form">
+                    <label for="session-id">Session ID</label>
+                    <input id="session-id" name="session_id" type="text" placeholder="Session ID" value="browser-session" required>
+                    <label for="chat-message">Message</label>
+                    <textarea id="chat-message" name="message" rows="4" placeholder="What should I research first?" required></textarea>
+                    <div class="field-hint">Use concise prompts, ask follow-ups, or ask for decisions, plans, and comparisons.</div>
+                    <button class="primary-button" id="chat-submit" type="submit">Send message</button>
+                </form>
+                <div class="feedback" id="chat-feedback"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
